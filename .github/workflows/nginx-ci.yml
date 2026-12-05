@@ -1,0 +1,35 @@
+name: nginx-ci
+on:
+  push:
+    paths:
+      - 'nginx/**'
+      - '.github/workflows/nginx-ci.yml'
+  pull_request:
+    paths:
+      - 'nginx/**'
+      - '.github/workflows/nginx-ci.yml'
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: nginx
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate self-signed cert
+        run: ./scripts/gen-selfsigned.sh
+      - name: Create dummy htpasswd for CI
+        run: |
+          sudo apt-get update && sudo apt-get install -y apache2-utils
+          htpasswd -bcB .htpasswd ci dummy-password
+      - name: Start stack
+        run: docker compose up -d
+      - name: nginx -t
+        run: docker compose exec -T nginx nginx -t
+      - name: Smoke test
+        run: |
+          for i in $(seq 1 15); do curl -sf http://127.0.0.1:8080/healthz && break || sleep 2; done
+          ./tests/smoke-test.sh
+      - name: Logs on failure
+        if: failure()
+        run: docker compose logs
