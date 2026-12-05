@@ -1,0 +1,7 @@
+# 秘密情報は絶対にコミットしない
+certs/*.key
+certs/*.crt
+.htpasswd
+*.pem
+.env
+.DS_Store
