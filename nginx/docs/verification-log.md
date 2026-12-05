@@ -14,3 +14,9 @@
 6. ./tests/smoke-test.sh → PASS=6 FAIL=0
    （healthz / static 200 / static 404 / app proxy 200 / unknown host / security header nosniff）
 7. curl（Host: app.example.local）→ "backend: app2" の応答を確認（least_conn の振り分け動作）
+
+## CI（GitHub Actions）による自動検証
+- ワークフローをリポジトリ直下の `.github/workflows/nginx-ci.yml` に配置（2026-12-06）
+- 初回実行: nginx-ci #1 成功（対象コミット c46ea8f、実行時間 約20秒）
+- 内容: checkout → 自己署名証明書の生成 → ダミー .htpasswd 作成 → docker compose up → nginx -t → smoke test
+- 以後、nginx/** への push と Pull Request のたびに自動で再検証される

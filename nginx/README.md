@@ -1,5 +1,5 @@
 # infra-portfolio
-
+[![nginx-ci](https://github.com/regshi/linux-lpic-portfolio/actions/workflows/nginx-ci.yml/badge.svg)](https://github.com/regshi/linux-lpic-portfolio/actions/workflows/nginx-ci.yml)
 実務を想定した nginx 設定のポートフォリオです。静的配信・リバースプロキシ・負荷分散・TLS・レート制限・キャッシュ・セキュリティヘッダーまでを、**再現可能な構成（Docker Compose）** と **検証スクリプト** 付きで公開しています。
 
 > 環境: Ubuntu Server 24.04 LTS (aarch64 / UTM) + nginx 1.27 (Docker) / 検証済み手順は `docs/` 参照
