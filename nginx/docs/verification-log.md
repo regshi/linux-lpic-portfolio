@@ -20,3 +20,9 @@
 - 初回実行: nginx-ci #1 成功（対象コミット c46ea8f、実行時間 約20秒）
 - 内容: checkout → 自己署名証明書の生成 → ダミー .htpasswd 作成 → docker compose up → nginx -t → smoke test
 - 以後、nginx/** への push と Pull Request のたびに自動で再検証される
+
+## スクリーンショット
+
+GitHub Actions（nginx-ci）初回実行の成功:
+
+![nginx-ci first success](images/nginx-ci.png)
