@@ -24,3 +24,10 @@
 
 測る（node-exporter）→ 貯める（Prometheus）→ 見せる（Grafana）の
 監視チェーンが実機で動作することを確認した。
+
+## スクリーンショット
+
+Grafana ダッシュボード（Node Exporter Full、Last 15 minutes）:
+
+
+![Grafana dashboard](images/grafana-dashboard.png)
