@@ -34,6 +34,5 @@ Linux の基本操作からサーバ構築・運用までを、実際に手を�
 ## 今後の予定
 
 - ネイティブ環境（systemd管理）での nginx 適用検証
-- ネットワーク基礎の実機確認
 - AWS Certified Solutions Architect – Associate の学習準備
 
