@@ -43,3 +43,10 @@ GitHub Actions（nginx-ci）初回実行の成功:
 自己署名証明書の警告画面:
 
 ![tls warning](images/tls-warning.png)
+
+## ネイティブ nginx 適用（2026-12-09）
+
+scripts/deploy-native-fixed.sh をドライラン確認後に --apply で適用。
+ネイティブ nginx 1.24.0（systemd管理）が :8082（HTTP）/ :8444（TLS）で待ち受け、
+backend 代用は 127.0.0.1:3001 / 3002。ufw で 8082 / 8444 を許可。
+static / healthz / TLS（backend応答）と、Mac からの到達を確認。
