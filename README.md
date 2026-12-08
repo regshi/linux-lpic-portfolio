@@ -1,39 +1,39 @@
 # Linux Infrastructure Portfolio
 
-LPIC-1取得に向けたLinux・インフラ学習記録です。
+インフラエンジニアを目指す学習記録です。LPIC-1（101・102）取得済み。
+Mac 上の UTM 仮想マシン（Ubuntu 24.04 LTS, ubuntu-srv）で実機検証しながら進めています。
 
 ## 目的
 
-Linuxの基本操作、ユーザー管理、権限管理、ネットワーク、サーバー構築を学び、インフラエンジニアとしての基礎力を身につけることを目的としています。
+Linux の基本操作からサーバ構築・運用までを、実際に手を動かして検証し、
+再現できる形（設定ファイル・検証ログ・CI）で残すこと。
 
 ## 学習環境
 
-- OS: Ubuntu
-- PC: Mac
-- 仮想環境: UTM
-- 学習目標: LPIC-1取得
+- OS: Ubuntu 24.04 LTS（UTM 上の VM、aarch64）
+- PC: MacBook Air（macOS）から公開鍵 SSH で接続
+- 資格: LPIC-1 取得済み / 次の目標は AWS Certified Solutions Architect – Associate
+
+## 主な成果物
+
+- [nginx/](nginx/) — nginx 総合ポートフォリオ（静的配信・リバースプロキシ・負荷分散・TLS・
+  セキュリティヘッダ・レート制限・キャッシュ・ログ）。Docker Compose で再現でき、
+  GitHub Actions（nginx-ci）が nginx/** の変更時に nginx -t と smoke test 6件を自動検証
+- [monitoring/](monitoring/) — Prometheus + Grafana + node-exporter による監視基盤。
+  ダッシュボードで CPU・メモリ・ディスクを可視化（検証ログにスクリーンショットあり）
 
 ## 学習内容
 
-- Linux基本コマンド
-- ファイル・ディレクトリ操作
-- ユーザーとグループ管理
-- 権限管理
-- ネットワーク確認
-- SSH接続
-- シェルスクリプト
-- Webサーバー構築練習
+- Linux 基本コマンド / ユーザー・グループ・権限管理
+- ネットワーク確認、SSH 鍵認証
+- Web サーバー構築（nginx、systemd 管理のネイティブ版と Docker 版の両方）
+- Docker / Docker Compose、CI（GitHub Actions）
+- 監視（Prometheus / Grafana）
+- シェルスクリプト、Git 操作
 
-## 今後追加する予定
+## 今後の予定
 
-- Linux基本コマンド集
-- 権限管理の練習
-- SSH接続の記録
-- Nginx構築
-- バックアップスクリプト
-## 今日の学習記録
+- ネイティブ環境（systemd管理）での nginx 適用検証
+- ネットワーク基礎の実機確認
+- AWS Certified Solutions Architect – Associate の学習準備
 
-- Ubuntuのネットワーク設定を確認した
-- UTMのネットワークモードを共有ネットワークに変更し、外部通信を成功させた
-- SSHサービスを起動し、localhostへのSSH接続を確認した
-- SSH鍵認証の基本を学習した
