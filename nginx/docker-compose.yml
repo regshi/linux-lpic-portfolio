@@ -22,6 +22,7 @@ services:
   app1:
     image: nginx:1.27-alpine
     container_name: portfolio-app1
+    restart: unless-stopped
     volumes:
       - ./html/backend/app1:/usr/share/nginx/html:ro
     expose:
@@ -30,6 +31,7 @@ services:
   app2:
     image: nginx:1.27-alpine
     container_name: portfolio-app2
+    restart: unless-stopped
     volumes:
       - ./html/backend/app2:/usr/share/nginx/html:ro
     expose:
