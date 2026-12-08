@@ -1,0 +1,24 @@
+- name: ubuntu-srv basic setup
+  hosts: servers
+  become: true
+  tasks:
+    - name: Ensure curl and htop are installed
+      ansible.builtin.apt:
+        name:
+          - curl
+          - htop
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Ensure nginx is running and enabled
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: true
+
+    - name: Place a marker file
+      ansible.builtin.copy:
+        content: "Managed by Ansible\n"
+        dest: /etc/managed-by-ansible
+        mode: "0644"
