@@ -26,3 +26,20 @@
 GitHub Actions（nginx-ci）初回実行の成功:
 
 ![nginx-ci first success](images/nginx-ci.png)
+
+## 追加検証（2026-12-09）
+
+未確認だったテーマを実機で確認した。
+
+- 6 レート制限: 50並行リクエストで 200×21 / 503×29。limit_req の既定応答が 503 だったため
+  `limit_req_status 429;` を追加し、200×21 / 429×29 を確認（94f7a43）
+- 7 キャッシュ: X-Cache-Status が EXPIRED → HIT になることを確認
+- 8 ログ: JSON アクセスログに 429 と HEAD リクエストが記録されることを確認
+- 5 セキュリティ: X-Content-Type-Options / X-Frame-Options / Referrer-Policy を応答で確認
+- 4 TLS: 自己署名証明書の警告画面を確認し、突破後に backend 応答を表示
+- 修正: app1/app2 に restart: unless-stopped が無く、VM再起動時に nginx だけ復帰して
+  再起動ループになっていたため追加（3255ccb、nginx-ci #4 緑）
+
+自己署名証明書の警告画面:
+
+![tls warning](images/tls-warning.png)
