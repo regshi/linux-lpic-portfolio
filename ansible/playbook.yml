@@ -22,3 +22,38 @@
         content: "Managed by Ansible\n"
         dest: /etc/managed-by-ansible
         mode: "0644"
+
+    - name: Ensure backup directory exists
+      ansible.builtin.file:
+        path: /home/user/backups
+        state: directory
+        owner: user
+        group: user
+        mode: "0700"
+
+    - name: Deploy backup script
+      ansible.builtin.copy:
+        dest: /usr/local/bin/backup-config.sh
+        owner: root
+        group: root
+        mode: "0755"
+        content: |
+          #!/bin/bash
+          set -euo pipefail
+          DEST=/home/user/backups
+          STAMP=$(date +%Y%m%d-%H%M%S)
+          mkdir -p "$DEST"
+          tar -czf "$DEST/config-$STAMP.tar.gz" \
+            --exclude='*.key' \
+            --exclude='.env' \
+            --exclude='.htpasswd' \
+            /etc/nginx
+          find "$DEST" -name 'config-*.tar.gz' -mtime +7 -delete
+
+    - name: Schedule daily backup via cron
+      ansible.builtin.cron:
+        name: backup nginx config
+        user: root
+        minute: "30"
+        hour: "3"
+        job: /usr/local/bin/backup-config.sh

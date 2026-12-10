@@ -20,6 +20,7 @@ Linux の基本操作からサーバ構築・運用までを、実際に手を�
   セキュリティヘッダ・レート制限・キャッシュ・ログ）。Docker Compose で再現でき、
   GitHub Actions（nginx-ci）が nginx/** の変更時に nginx -t と smoke test 6件を自動検証
 - [monitoring/](monitoring/) — Prometheus + Grafana + node-exporter による監視基盤。
+- [ansible/](ansible/) — Ansible による構成管理とバックアップ自動化（冪等性・復旧リハーサル検証済み）。
   ダッシュボードで CPU・メモリ・ディスクを可視化（検証ログにスクリーンショットあり）
 
 ## 学習内容
